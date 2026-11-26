@@ -1,0 +1,47 @@
+---
+layout: default
+---
+{% assign edition_articles = site.articles | where: "edition_year", page.year | sort: "order" %}
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="{{ '/edicoes/' | relative_url }}">← Todas as edições</a>
+    <h1>{{ page.title }}</h1>
+    {% if page.description or page.theme %}<p class="page-intro">{{ page.description | default: page.theme }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="content-section article-list-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Sumário · {{ edition_articles.size }} artigo{% unless edition_articles.size == 1 %}s{% endunless %}</p>
+      <h2>Artigos desta edição</h2>
+    </div>
+  </div>
+
+  {% if edition_articles.size > 0 %}
+    <div class="article-list">
+      {% for article in edition_articles %}
+        <article class="article-card">
+          <span class="article-order">{% if article.order %}{{ article.order | prepend: "0" | slice: -2, 2 }}{% else %}{{ forloop.index | prepend: "0" | slice: -2, 2 }}{% endif %}</span>
+          <div class="article-card-content">
+            <h3><a href="{{ article.url | relative_url }}">{{ article.title }}</a></h3>
+            {% if article.authors %}<p class="article-authors">{{ article.authors | join: ", " }}</p>{% endif %}
+          </div>
+          <a class="article-arrow" href="{{ article.url | relative_url }}" aria-label="Ler: {{ article.title | escape }}">↗</a>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">✳</span>
+      <div>
+        <h3>Os artigos desta edição serão publicados em breve</h3>
+        <p>Volte mais tarde para consultar o sumário.</p>
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+{% if content != "" %}
+  <section class="content-section edition-notes">{{ content }}</section>
+{% endif %}

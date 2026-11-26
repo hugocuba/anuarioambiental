@@ -1,0 +1,32 @@
+title: Cadernos Ambientais da Etec de Caraguatatuba
+description: Publicação anual dos trabalhos de conclusão de curso do Ensino Médio Integrado ao Técnico em Meio Ambiente da Etec de Caraguatatuba.
+lang: pt-BR
+url: "https://hugocuba.github.io"
+baseurl: "/caec"
+
+markdown: kramdown
+permalink: pretty
+
+collections:
+  editions:
+    output: true
+  articles:
+    output: true
+
+defaults:
+  - scope:
+      path: ""
+      type: editions
+    values:
+      layout: edition
+  - scope:
+      path: ""
+      type: articles
+    values:
+      layout: article
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

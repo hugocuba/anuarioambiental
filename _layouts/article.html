@@ -1,0 +1,90 @@
+---
+layout: default
+---
+{% assign edition = site.editions | where: "year", page.edition_year | first %}
+<article class="article-page">
+  <nav class="article-breadcrumb" aria-label="Caminho de navegação">
+    <a href="{{ '/' | relative_url }}">Início</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ '/edicoes/' | relative_url }}">Edições</a>
+    {% if edition %}
+      <span aria-hidden="true">/</span>
+      <a href="{{ edition.url | relative_url }}">Edição {{ edition.year }}</a>
+    {% endif %}
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Artigo</span>
+  </nav>
+
+  <div class="article-layout">
+    <div class="article-main">
+      <header class="article-header">
+        <h1>{{ page.title }}</h1>
+        {% if page.authors %}
+          <div class="article-author-block">
+            <h2>Autores</h2>
+            <ul class="article-author-list">
+              {% for author in page.authors %}<li>{{ author }}</li>{% endfor %}
+            </ul>
+            {% if page.affiliations %}<p class="article-affiliations">{{ page.affiliations | join: " · " }}</p>{% endif %}
+          </div>
+        {% elsif page.affiliations %}
+          <p class="article-affiliations">{{ page.affiliations | join: " · " }}</p>
+        {% endif %}
+        {% if page.doi and page.doi != "" %}
+          <p class="article-doi"><strong>DOI:</strong> <a href="https://doi.org/{{ page.doi | escape }}">https://doi.org/{{ page.doi | escape }}</a></p>
+        {% endif %}
+        {% if page.keywords and page.keywords.size > 0 %}
+          <p class="article-keywords"><strong>Palavras-chave:</strong> {{ page.keywords | join: "; " }}</p>
+        {% endif %}
+      </header>
+
+      {% if page.abstract and page.abstract != "" %}
+        <section class="article-abstract-section" aria-labelledby="article-abstract-title">
+          <h2 id="article-abstract-title">Resumo</h2>
+          <p>{{ page.abstract }}</p>
+        </section>
+      {% endif %}
+
+      {% if page.references and page.references.size > 0 %}
+        <section class="references">
+          <h2>Referências</h2>
+          <ol>
+            {% for reference in page.references %}
+              <li>{{ reference }}</li>
+            {% endfor %}
+          </ol>
+        </section>
+      {% endif %}
+    </div>
+
+    <aside class="article-sidebar" aria-label="Informações do artigo">
+      {% if page.pdf and page.pdf != "" %}
+        <a class="button button-outline article-pdf" href="{{ page.pdf | relative_url }}" download><span aria-hidden="true">↓</span> Baixar PDF</a>
+      {% endif %}
+
+      <dl class="article-metadata">
+        {% if page.published %}
+          <div>
+            <dt>Publicado</dt>
+            <dd><time datetime="{{ page.published | date: '%Y-%m-%d' }}">{{ page.published | date: "%d/%m/%Y" }}</time></dd>
+          </div>
+        {% endif %}
+        {% if edition %}
+          <div>
+            <dt>Edição</dt>
+            <dd><a href="{{ edition.url | relative_url }}">Edição {{ edition.year }}</a></dd>
+          </div>
+        {% elsif page.edition_year %}
+          <div><dt>Ano da edição</dt><dd>{{ page.edition_year }}</dd></div>
+        {% endif %}
+      </dl>
+
+      {% if page.citation and page.citation != "" %}
+        <section class="article-citation">
+          <h2>Como citar</h2>
+          <p>{{ page.citation }}</p>
+        </section>
+      {% endif %}
+    </aside>
+  </div>
+</article>
