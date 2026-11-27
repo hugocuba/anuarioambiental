@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Anuário de Pesquisas Ambientais da Etec de Caraguatatuba</title>
+  <g id="symbol">
+    <path fill="#134235" d="M 28 40 H 96 C 112 40 122 48 128 60 C 134 48 144 40 160 40 H 228 V 196 H 162 C 148 196 140 202 135 214 V 186 C 156 172 166 154 166 134 C 166 108 148 88 128 76 C 108 88 90 108 90 134 C 90 154 100 172 121 186 V 214 C 116 202 108 196 94 196 H 28 Z"/>
+  </g>
+</svg>

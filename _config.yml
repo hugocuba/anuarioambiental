@@ -1,4 +1,4 @@
-title: Cadernos Ambientais da Etec de Caraguatatuba
+title: Anuário de Pesquisas Ambientais da Etec de Caraguatatuba
 description: Publicação anual dos trabalhos de conclusão de curso do Ensino Médio Integrado ao Técnico em Meio Ambiente da Etec de Caraguatatuba.
 lang: pt-BR
 url: "https://hugocuba.github.io"
@@ -30,3 +30,4 @@ exclude:
   - Gemfile.lock
   - README.md
   - vendor
+  - assets/brand/GUIA-MARCA.md

@@ -2,46 +2,70 @@
 layout: default
 ---
 {% assign edition_articles = site.articles | where: "edition_year", page.year | sort: "order" %}
-<section class="page-hero">
-  <div class="page-hero-inner">
-    <a class="back-link" href="{{ '/edicoes/' | relative_url }}">← Todas as edições</a>
+
+<section class="page-header">
+  <div class="page-header-inner">
+    <a class="back-link" href="{{ '/edicoes/' | relative_url }}">Todas as edições</a>
     <h1>{{ page.title }}</h1>
-    {% if page.description or page.theme %}<p class="page-intro">{{ page.description | default: page.theme }}</p>{% endif %}
+    {% if page.description or page.theme %}
+      <p class="page-intro">{{ page.description | default: page.theme }}</p>
+    {% endif %}
+    <p class="page-count">{{ edition_articles.size }} artigo{% unless edition_articles.size == 1 %}s{% endunless %} nesta edição</p>
   </div>
 </section>
 
-<section class="content-section article-list-section">
+<section class="content-section">
   <div class="section-heading">
-    <div>
-      <p class="eyebrow">Sumário · {{ edition_articles.size }} artigo{% unless edition_articles.size == 1 %}s{% endunless %}</p>
-      <h2>Artigos desta edição</h2>
-    </div>
+    <h2>Sumário</h2>
   </div>
 
   {% if edition_articles.size > 0 %}
-    <div class="article-list">
+    <div class="article-index">
       {% for article in edition_articles %}
-        <article class="article-card">
-          <span class="article-order">{% if article.order %}{{ article.order | prepend: "0" | slice: -2, 2 }}{% else %}{{ forloop.index | prepend: "0" | slice: -2, 2 }}{% endif %}</span>
-          <div class="article-card-content">
+        <article class="article-row">
+          <span class="article-order" aria-hidden="true">{% if article.order %}{{ article.order | prepend: "0" | slice: -2, 2 }}{% else %}{{ forloop.index | prepend: "0" | slice: -2, 2 }}{% endif %}</span>
+          <div class="article-row-body">
             <h3><a href="{{ article.url | relative_url }}">{{ article.title }}</a></h3>
-            {% if article.authors %}<p class="article-authors">{{ article.authors | join: ", " }}</p>{% endif %}
+            {% if article.authors and article.authors.size > 0 %}
+              <p class="article-authors">{{ article.authors | join: ", " }}</p>
+            {% endif %}
+            {% if article.abstract and article.abstract != "" %}
+              <p class="article-excerpt">{{ article.abstract | truncatewords: 38 }}</p>
+            {% endif %}
+            <div class="article-row-footer">
+              {% if article.keywords and article.keywords.size > 0 %}
+                <ul class="keyword-list" aria-label="Palavras-chave">
+                  {% for kw in article.keywords limit: 4 %}
+                    <li>{{ kw }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              <div class="article-row-actions">
+                <a class="button button-secondary button-sm article-read-cta" href="{{ article.url | relative_url }}">
+                  <span>Ler resumo</span>
+                  <svg class="button-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
           </div>
-          <a class="article-arrow" href="{{ article.url | relative_url }}" aria-label="Ler: {{ article.title | escape }}">↗</a>
         </article>
       {% endfor %}
     </div>
   {% else %}
     <div class="empty-state">
-      <span class="empty-icon" aria-hidden="true">✳</span>
-      <div>
-        <h3>Os artigos desta edição serão publicados em breve</h3>
-        <p>Volte mais tarde para consultar o sumário.</p>
-      </div>
+      <h3>Os artigos desta edição serão publicados em breve</h3>
+      <p>Volte mais tarde para consultar o sumário.</p>
     </div>
   {% endif %}
 </section>
 
-{% if content != "" %}
-  <section class="content-section edition-notes">{{ content }}</section>
+{% assign trimmed_content = content | strip %}
+{% if trimmed_content != "" %}
+  <section class="content-section edition-notes">
+    <div class="prose">
+      {{ content }}
+    </div>
+  </section>
 {% endif %}

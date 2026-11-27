@@ -3,58 +3,69 @@ layout: default
 ---
 {% assign editions = site.editions | sort: "year" | reverse %}
 {% assign latest = editions | first %}
+{% if latest %}
+  {% assign latest_articles = site.articles | where: "edition_year", latest.year | sort: "order" %}
+{% endif %}
 
-<section class="hero">
+<section class="journal-hero">
   <div class="hero-inner">
     <div class="hero-copy-block">
-      <p class="eyebrow">Meio ambiente · Ciência · Litoral Norte</p>
-      <h1>Conhecimento que<br><span>atravessa disciplinas.</span></h1>
-      <p class="hero-copy">{{ site.description }}</p>
-      <a class="button button-light" href="{{ '/edicoes/' | relative_url }}">Explorar as edições <span aria-hidden="true">→</span></a>
-    </div>
-    <figure class="hero-visual hero-visual--seal">
-      <img src="{{ '/assets/images/caec-selo.png' | relative_url }}" alt="Selo dos Cadernos Ambientais da Etec de Caraguatatuba.">
-    </figure>
-  </div>
-</section>
-
-<section class="content-section latest-section">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">Em destaque</p>
-      <h2>Edição mais recente</h2>
-    </div>
-    <a class="text-link" href="{{ '/edicoes/' | relative_url }}">Todas as edições <span aria-hidden="true">→</span></a>
-  </div>
-
-  {% if latest %}
-    <a class="edition-feature" href="{{ latest.url | relative_url }}">
-      <span class="edition-cover" aria-hidden="true">
-        <span>{{ latest.year }}</span>
-        <i></i><i></i><i></i>
-      </span>
-      <span class="edition-feature-copy">
-        <span class="feature-title">{{ latest.title }}</span>
-        <span class="feature-description">{{ latest.description | default: latest.theme }}</span>
-        <span class="text-link">Acessar edição <span aria-hidden="true">→</span></span>
-      </span>
-    </a>
-  {% else %}
-    <div class="empty-state">
-      <span class="empty-icon" aria-hidden="true">✳</span>
-      <div>
-        <h3>A primeira edição está a caminho</h3>
-        <p>As edições e os artigos publicados aparecerão aqui. Consulte o arquivo para acompanhar as publicações.</p>
-        <a class="text-link" href="{{ '/edicoes/' | relative_url }}">Ver arquivo de edições <span aria-hidden="true">→</span></a>
+      <h1>Anuário de Pesquisas Ambientais da Etec de Caraguatatuba</h1>
+      <p class="hero-subtitle">Publicação anual do Ensino Médio Integrado ao Técnico em Meio Ambiente</p>
+      <p class="hero-lead">Trabalhos de conclusão de curso desenvolvidos por estudantes da unidade, reunidos anualmente em acesso aberto para leitura e consulta acadêmica.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="{% if latest %}{{ latest.url | relative_url }}{% else %}{{ '/edicoes/' | relative_url }}{% endif %}">{% if latest %}Ler edição {{ latest.year }}{% else %}Ver edições{% endif %}</a>
+        <a class="button button-secondary" href="{{ '/sobre/' | relative_url }}">Sobre o anuário</a>
       </div>
     </div>
-  {% endif %}
+
+    {% if latest %}
+      <a class="folio-cover" href="{{ latest.url | relative_url }}">
+        <span class="folio-spine" aria-hidden="true"></span>
+        <span class="folio-body">
+          <span class="folio-top">
+            <img class="folio-mark" src="{{ '/assets/brand/caec-symbol-white.svg' | relative_url }}" width="44" height="44" alt="">
+            <span class="folio-sigla">Anuário</span>
+          </span>
+          <span class="folio-year-block">
+            <span class="folio-label">Edição anual</span>
+            <span class="folio-year">{{ latest.year }}</span>
+          </span>
+          <span class="folio-bottom">
+            <span class="folio-title">{{ latest.title }}</span>
+            <span class="folio-count">{{ latest_articles.size }} artigo{% unless latest_articles.size == 1 %}s{% endunless %}</span>
+            <span class="folio-cta">Abrir sumário</span>
+          </span>
+        </span>
+      </a>
+    {% else %}
+      <div class="folio-cover folio-cover--empty">
+        <span class="folio-spine" aria-hidden="true"></span>
+        <span class="folio-body">
+          <span class="folio-top">
+            <img class="folio-mark" src="{{ '/assets/brand/caec-symbol-white.svg' | relative_url }}" width="44" height="44" alt="">
+            <span class="folio-sigla">Anuário</span>
+          </span>
+          <span class="folio-bottom">
+            <span class="folio-title">Primeira edição em preparação</span>
+            <span class="folio-count">Consulte o arquivo para acompanhar as publicações.</span>
+          </span>
+        </span>
+      </div>
+    {% endif %}
+  </div>
 </section>
 
-<section class="about-band">
-  <div class="about-band-inner">
-    <p class="eyebrow">A revista</p>
-    <h2>Um espaço para compartilhar pesquisa, reflexão e novas perspectivas.</h2>
-    <a class="button button-outline" href="{{ '/sobre/' | relative_url }}">Conheça a publicação <span aria-hidden="true">→</span></a>
+<section class="about-strip">
+  <div class="about-strip-inner">
+    <div class="about-strip-copy">
+      <h2>Sobre a publicação</h2>
+      <p>O Anuário de Pesquisas Ambientais reúne anualmente os trabalhos de conclusão de curso do Ensino Médio Integrado ao Técnico em Meio Ambiente da Etec de Caraguatatuba. Os resumos e referências ficam disponíveis na página de cada trabalho, com o texto completo em PDF.</p>
+      <a class="button button-secondary" href="{{ '/sobre/' | relative_url }}">Conhecer o anuário</a>
+    </div>
+    <div class="institutional-card">
+      <img src="{{ '/assets/images/etec-caraguatatuba-color.png' | relative_url }}" width="405" height="196" alt="Etec de Caraguatatuba">
+      <p class="institutional-course">Técnico em Meio Ambiente</p>
+    </div>
   </div>
 </section>

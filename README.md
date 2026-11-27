@@ -1,4 +1,4 @@
-# Cadernos Ambientais da Etec de Caraguatatuba
+# Anuário de Pesquisas Ambientais da Etec de Caraguatatuba
 
 Site de publicação anual dos trabalhos de conclusão de curso do Ensino Médio Integrado ao Técnico em Meio Ambiente da Etec de Caraguatatuba. Feito com Jekyll e preparado para GitHub Pages, gera páginas de edição e artigo a partir de arquivos Markdown; não há sistema de submissão, contas de usuário ou gestão de pareceres.
 
@@ -8,7 +8,7 @@ Site de publicação anual dos trabalhos de conclusão de curso do Ensino Médio
 2. Atualize a apresentação, a equipe e as políticas editoriais em `sobre.md`.
 3. Crie um arquivo Markdown por edição em `_editions/`, usando `_templates/edicao.md` como referência. Cada edição precisa de `year` e `permalink`.
 4. Crie um arquivo Markdown por artigo em `_articles/`, usando `_templates/artigo.md` como referência. Informe `edition_year` para associá-lo à edição correspondente e `order` para definir sua posição no sumário. Os campos `authors`, `affiliations`, `abstract`, `keywords`, `doi`, `pdf`, `published` (data de publicação do artigo) e `citation` (referência formatada para citação) são opcionais. Omita os campos não utilizados ou deixe `doi`, `pdf` e `citation` como strings vazias.
-5. Coloque os PDFs em `arquivos/` e preencha o campo `pdf` com o caminho a partir da raiz do site. A página do artigo exibe o resumo e as referências informadas nos metadados; o texto completo fica disponível no PDF, não no corpo Markdown. O botão de download aparece apenas quando `pdf` está preenchido. Publique apenas arquivos para os quais a revista tenha autorização de distribuição.
+5. Coloque os PDFs em `arquivos/` e preencha o campo `pdf` com o caminho a partir da raiz do site. A página do artigo exibe o resumo e as referências informadas nos metadados; o texto completo fica disponível no PDF, não no corpo Markdown. O botão de download aparece apenas quando `pdf` está preenchido. Publique apenas arquivos para os quais a publicação tenha autorização de distribuição.
 
 O nome dos diretórios de coleção deve permanecer exatamente `_editions` e `_articles`, conforme declarado em `_config.yml`. Use permalinks exclusivos, por exemplo `/edicoes/2026/` e `/artigos/titulo-do-artigo/`.
 

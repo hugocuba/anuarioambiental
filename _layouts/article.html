@@ -19,22 +19,38 @@ layout: default
     <div class="article-main">
       <header class="article-header">
         <h1>{{ page.title }}</h1>
-        {% if page.authors %}
+
+        {% if page.authors and page.authors.size > 0 %}
           <div class="article-author-block">
             <h2>Autores</h2>
-            <ul class="article-author-list">
-              {% for author in page.authors %}<li>{{ author }}</li>{% endfor %}
-            </ul>
-            {% if page.affiliations %}<p class="article-affiliations">{{ page.affiliations | join: " · " }}</p>{% endif %}
+            <p class="article-authors-inline">{{ page.authors | join: ", " }}</p>
+            {% if page.affiliations and page.affiliations.size > 0 %}
+              <p class="article-affiliations">{{ page.affiliations | join: " · " }}</p>
+            {% endif %}
           </div>
-        {% elsif page.affiliations %}
+        {% elsif page.affiliations and page.affiliations.size > 0 %}
           <p class="article-affiliations">{{ page.affiliations | join: " · " }}</p>
         {% endif %}
+
         {% if page.doi and page.doi != "" %}
           <p class="article-doi"><strong>DOI:</strong> <a href="https://doi.org/{{ page.doi | escape }}">https://doi.org/{{ page.doi | escape }}</a></p>
         {% endif %}
+
         {% if page.keywords and page.keywords.size > 0 %}
-          <p class="article-keywords"><strong>Palavras-chave:</strong> {{ page.keywords | join: "; " }}</p>
+          <div class="article-keywords-block">
+            <span class="keywords-label">Palavras-chave:</span>
+            <ul class="keyword-list" aria-label="Palavras-chave">
+              {% for kw in page.keywords %}
+                <li>{{ kw }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        {% if page.pdf and page.pdf != "" %}
+          <div class="article-mobile-actions">
+            <a class="button button-primary" href="{{ page.pdf | relative_url }}" download>Baixar PDF completo</a>
+          </div>
         {% endif %}
       </header>
 
@@ -46,11 +62,11 @@ layout: default
       {% endif %}
 
       {% if page.references and page.references.size > 0 %}
-        <section class="references">
-          <h2>Referências</h2>
-          <ol>
+        <section class="references" aria-labelledby="article-references-title">
+          <h2 id="article-references-title">Referências</h2>
+          <ol class="reference-list" data-linkify>
             {% for reference in page.references %}
-              <li>{{ reference }}</li>
+              <li>{{ reference | escape }}</li>
             {% endfor %}
           </ol>
         </section>
@@ -59,32 +75,62 @@ layout: default
 
     <aside class="article-sidebar" aria-label="Informações do artigo">
       {% if page.pdf and page.pdf != "" %}
-        <a class="button button-outline article-pdf" href="{{ page.pdf | relative_url }}" download><span aria-hidden="true">↓</span> Baixar PDF</a>
+        <a class="button button-primary article-pdf" href="{{ page.pdf | relative_url }}" download>Baixar PDF</a>
       {% endif %}
 
-      <dl class="article-metadata">
-        {% if page.published %}
-          <div>
-            <dt>Publicado</dt>
-            <dd><time datetime="{{ page.published | date: '%Y-%m-%d' }}">{{ page.published | date: "%d/%m/%Y" }}</time></dd>
-          </div>
-        {% endif %}
-        {% if edition %}
-          <div>
-            <dt>Edição</dt>
-            <dd><a href="{{ edition.url | relative_url }}">Edição {{ edition.year }}</a></dd>
-          </div>
-        {% elsif page.edition_year %}
-          <div><dt>Ano da edição</dt><dd>{{ page.edition_year }}</dd></div>
-        {% endif %}
-      </dl>
-
-      {% if page.citation and page.citation != "" %}
-        <section class="article-citation">
-          <h2>Como citar</h2>
-          <p>{{ page.citation }}</p>
-        </section>
+      {% assign show_article_meta = false %}
+      {% if edition or page.edition_year or page.published or page.section %}
+        {% assign show_article_meta = true %}
+      {% elsif page.doi and page.doi != "" %}
+        {% assign show_article_meta = true %}
       {% endif %}
+      {% if show_article_meta %}
+        <dl class="article-meta">
+          {% if edition %}
+            <div>
+              <dt>Edição</dt>
+              <dd><a href="{{ edition.url | relative_url }}">Edição {{ edition.year }}</a></dd>
+            </div>
+          {% elsif page.edition_year %}
+            <div>
+              <dt>Ano da edição</dt>
+              <dd>{{ page.edition_year }}</dd>
+            </div>
+          {% endif %}
+
+          {% if page.published %}
+            <div>
+              <dt>Publicado</dt>
+              <dd><time datetime="{{ page.published | date: '%Y-%m-%d' }}">{{ page.published | date: "%d/%m/%Y" }}</time></dd>
+            </div>
+          {% endif %}
+
+          {% if page.section and page.section != "" %}
+            <div>
+              <dt>Seção</dt>
+              <dd>{{ page.section }}</dd>
+            </div>
+          {% endif %}
+
+          {% if page.doi and page.doi != "" %}
+            <div>
+              <dt>DOI</dt>
+              <dd><a href="https://doi.org/{{ page.doi | escape }}">{{ page.doi | escape }}</a></dd>
+            </div>
+          {% endif %}
+        </dl>
+      {% endif %}
+
+      <section class="article-citation">
+        <h2>Como citar</h2>
+        {% if page.citation and page.citation != "" %}
+          <p id="citation-text">{{ page.citation }}</p>
+        {% else %}
+          <p id="citation-text">{% if page.authors and page.authors.size > 0 %}{{ page.authors | join: "; " }}. {% endif %}{{ page.title }}. {{ site.title }}{% if page.edition_year %}, {{ page.edition_year }}{% endif %}. Disponível em: {{ page.url | absolute_url }}.</p>
+        {% endif %}
+        <button type="button" class="button button-secondary button-copy" data-copy-citation>Copiar referência</button>
+        <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+      </section>
     </aside>
   </div>
 </article>
