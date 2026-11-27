@@ -6,11 +6,15 @@ layout: default
 
 <section class="hero">
   <div class="hero-inner">
-    <p class="eyebrow">Publicação acadêmica · Periodicidade anual</p>
-    <h1>Conhecimento que<br><span>atravessa disciplinas.</span></h1>
-    <p class="hero-copy">{{ site.description }}</p>
-    <a class="button button-light" href="{{ '/edicoes/' | relative_url }}">Explorar as edições <span aria-hidden="true">→</span></a>
-    <span class="hero-index" aria-hidden="true">01 / PUBLICAÇÕES</span>
+    <div class="hero-copy-block">
+      <p class="eyebrow">Meio ambiente · Ciência · Litoral Norte</p>
+      <h1>Conhecimento que<br><span>atravessa disciplinas.</span></h1>
+      <p class="hero-copy">{{ site.description }}</p>
+      <a class="button button-light" href="{{ '/edicoes/' | relative_url }}">Explorar as edições <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="hero-visual hero-visual--seal">
+      <img src="{{ '/assets/images/caec-selo.png' | relative_url }}" alt="Selo dos Cadernos Ambientais da Etec de Caraguatatuba.">
+    </figure>
   </div>
 </section>
 
