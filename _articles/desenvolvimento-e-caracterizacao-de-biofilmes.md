@@ -20,7 +20,7 @@ keywords:
   - "Carboximetilcelulose"
   - "Biodegradabilidade"
 doi: ""
-pdf: /arquivos/desenvolvimento-e-caracterizacao-de-biofilmes.pdf
+pdf: /arquivos/2026/desenvolvimento-e-caracterizacao-de-biofilmes.pdf
 permalink: /artigos/desenvolvimento-e-caracterizacao-de-biofilmes/
 references:
   - >-

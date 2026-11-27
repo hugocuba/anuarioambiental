@@ -13,7 +13,7 @@ keywords:
   - "palavra-chave"
   - "pesquisa"
 doi: ""
-pdf: /arquivos/artigo.pdf
+pdf: /arquivos/2026/artigo.pdf
 published: 2026-12-01
 citation: ""
 permalink: /artigos/titulo-do-artigo/
