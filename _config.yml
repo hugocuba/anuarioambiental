@@ -1,8 +1,8 @@
 title: Anuário de Pesquisas Ambientais da Etec de Caraguatatuba
 description: Publicação anual dos trabalhos de conclusão de curso do Ensino Médio Integrado ao Técnico em Meio Ambiente da Etec de Caraguatatuba.
 lang: pt-BR
-url: "https://hugocuba.github.io"
-baseurl: "/caec"
+url: "https://anuarioambientaletec.com.br"
+baseurl: ""
 
 markdown: kramdown
 permalink: pretty
