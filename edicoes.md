@@ -28,7 +28,12 @@ permalink: /edicoes/
             {% if edition.description or edition.theme %}
               <p class="edition-description">{{ edition.description | default: edition.theme }}</p>
             {% endif %}
-            <a class="text-link" href="{{ edition.url | relative_url }}">Abrir edição</a>
+            <a class="button button-secondary button-sm article-read-cta edition-open-cta" href="{{ edition.url | relative_url }}">
+              <span>Abrir edição</span>
+              <svg class="button-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
           </div>
         </article>
       {% endfor %}
