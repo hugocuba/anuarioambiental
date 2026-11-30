@@ -20,8 +20,8 @@ keywords:
   - "Carboximetilcelulose"
   - "Biodegradabilidade"
 doi: ""
-pdf: /arquivos/2026/desenvolvimento-e-caracterizacao-de-biofilmes.pdf
-permalink: /artigos/desenvolvimento-e-caracterizacao-de-biofilmes/
+pdf: /2026/arquivos/desenvolvimento-e-caracterizacao-de-biofilmes.pdf
+permalink: /2026/1/
 references:
   - >-
     ALENCAR, M. V. et al. Advancing plastic pollution hotspotting at the subnational level: Brazil as a case study in the Global South. Marine Pollution Bulletin, v. 194, 2023. Disponível em: https://www.sciencedirect.com/science/article/abs/pii/S0025326X23008160. Acesso em: 29 set. 2026.

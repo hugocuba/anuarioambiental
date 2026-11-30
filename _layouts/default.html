@@ -45,7 +45,7 @@
           </span>
         </a>
         <nav class="site-nav" aria-label="Navegação principal">
-          <a href="{{ '/edicoes/' | relative_url }}"{% if page.url == '/edicoes/' or page.layout == 'edition' or page.url contains '/edicoes/' %} aria-current="page"{% endif %}>Edições</a>
+          <a href="{{ '/edicoes/' | relative_url }}"{% if page.url == '/edicoes/' or page.layout == 'edition' or page.layout == 'article' or page.url contains '/edicoes/' %} aria-current="page"{% endif %}>Edições</a>
           <a href="{{ '/sobre/' | relative_url }}"{% if page.url == '/sobre/' or page.url contains '/sobre/' %} aria-current="page"{% endif %}>Sobre</a>
         </nav>
       </div>

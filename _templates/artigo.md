@@ -13,10 +13,10 @@ keywords:
   - "palavra-chave"
   - "pesquisa"
 doi: ""
-pdf: /arquivos/2026/artigo.pdf
+pdf: /2026/arquivos/titulo-do-artigo.pdf
 published: 2026-12-01
 citation: ""
-permalink: /artigos/titulo-do-artigo/
+permalink: /2026/1/
 references:
   - "SOBRENOME, Nome. Título da obra. Editora, ano."
 ---
