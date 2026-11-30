@@ -630,10 +630,6 @@ button:focus-visible {
 }
 
 .about-strip-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(240px, 320px);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
   padding: clamp(2.8rem, 5vw, 4rem) 0;
 }
 
@@ -647,32 +643,12 @@ button:focus-visible {
 }
 
 .about-strip-copy p {
-  max-width: 60ch;
+  max-width: 66ch;
   margin: 0 0 1.45rem;
   color: var(--ink-muted);
   font-size: 1rem;
   line-height: 1.65;
   text-wrap: pretty;
-}
-
-.institutional-card {
-  padding: 1.5rem;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.institutional-card img {
-  display: block;
-  width: 136px;
-  height: auto;
-  margin-bottom: 0.75rem;
-}
-
-.institutional-course {
-  margin: 0;
-  color: var(--ink-muted);
-  font-size: 0.875rem;
 }
 
 /* Page Header (Editions, Edition, About) */
@@ -787,7 +763,7 @@ button:focus-visible {
 }
 
 .edition-meta-line {
-  margin: 0 0 0.4rem;
+  margin: 0.35rem 0 0;
   color: var(--accent-mid);
   font-size: 0.875rem;
   font-weight: 600;
@@ -1233,7 +1209,6 @@ button:focus-visible {
 /* Responsive */
 @media (max-width: 900px) {
   .hero-inner,
-  .about-strip-inner,
   .article-layout,
   .about-layout {
     grid-template-columns: 1fr;
@@ -1320,6 +1295,7 @@ button:focus-visible {
   }
 
   .hero-actions .button,
+  .about-strip-copy .button,
   .article-mobile-actions .button,
   .article-row-actions,
   .article-row-actions .button,
@@ -1400,8 +1376,7 @@ button:focus-visible {
 
   .article-layout,
   .about-layout,
-  .hero-inner,
-  .about-strip-inner {
+  .hero-inner {
     display: block;
   }
 
@@ -1415,7 +1390,6 @@ button:focus-visible {
 
   .article-abstract-section,
   .about-colophon,
-  .institutional-card,
   .edition-entry {
     background: #FFFFFF;
     border: 1px solid #CCCCCC;

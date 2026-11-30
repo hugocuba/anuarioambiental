@@ -7,7 +7,7 @@ permalink: /edicoes/
 <section class="page-header">
   <div class="page-header-inner">
     <h1>Edições</h1>
-    <p class="page-intro">Consulte as edições publicadas e acesse o sumário de cada volume.</p>
+    <p class="page-intro">Consulte as edições publicadas e acesse o sumário de cada ano.</p>
   </div>
 </section>
 
@@ -23,8 +23,8 @@ permalink: /edicoes/
             <span class="folio-thumb-year">{{ edition.year }}</span>
           </a>
           <div class="edition-entry-body">
-            <p class="edition-meta-line">Volume {{ edition.volume | default: edition.year }}{% if edition.number %}, nº {{ edition.number }}{% endif %} ({{ edition_articles.size }} artigo{% unless edition_articles.size == 1 %}s{% endunless %})</p>
             <h2><a href="{{ edition.url | relative_url }}">{{ edition.title }}</a></h2>
+            <p class="edition-meta-line">{{ edition_articles.size }} artigo{% unless edition_articles.size == 1 %}s{% endunless %}</p>
             {% if edition.description or edition.theme %}
               <p class="edition-description">{{ edition.description | default: edition.theme }}</p>
             {% endif %}

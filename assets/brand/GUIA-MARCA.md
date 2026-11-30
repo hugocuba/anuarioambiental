@@ -1,8 +1,8 @@
 # Guia rápido da marca — Anuário de Pesquisas Ambientais da Etec de Caraguatatuba
 
-## Símbolo (`Dupla Folha`)
+## Símbolo (`Folha Aberta`)
 
-Duas páginas de uma publicação aberta formam uma folha botânica em espaço negativo a partir da lombada, unindo a produção editorial acadêmica ao curso Técnico em Meio Ambiente.
+Asas laterais de um livro aberto envolvem uma folha botânica central com nervura principal e ranhuras arqueadas, unindo a produção editorial acadêmica ao curso Técnico em Meio Ambiente.
 
 - **Arquivo principal:** [caec-symbol.svg](caec-symbol.svg) (verde-mata `#134235`)
 - **Versão para tamanhos reduzidos (16–32 px):** [caec-symbol-small.svg](caec-symbol-small.svg) e [caec-symbol-favicon.svg](caec-symbol-favicon.svg)
@@ -41,4 +41,4 @@ Duas páginas de uma publicação aberta formam uma folha botânica em espaço n
 
 ## Convivência com a marca da Etec de Caraguatatuba
 
-O símbolo `Dupla Folha` identifica o *Anuário de Pesquisas Ambientais*. O logotipo oficial da Etec de Caraguatatuba (`assets/images/etec-caraguatatuba-color.png`) permanece inalterado como chancela institucional da unidade no rodapé e na ficha institucional.
+O símbolo `Folha Aberta` identifica o *Anuário de Pesquisas Ambientais*. O logotipo oficial da Etec de Caraguatatuba (`assets/images/etec-caraguatatuba-color.png`) permanece inalterado como chancela institucional da unidade no rodapé e na ficha institucional.
