@@ -2,6 +2,7 @@
 layout: default
 ---
 {% assign edition = site.editions | where: "year", page.edition_year | first %}
+{% assign clean_doi = page.doi | default: "" | strip | remove: "https://doi.org/" | remove: "http://doi.org/" %}
 <article class="article-page">
   <nav class="article-breadcrumb" aria-label="Caminho de navegação">
     <a href="{{ '/' | relative_url }}">Início</a>
@@ -18,22 +19,22 @@ layout: default
   <div class="article-layout">
     <div class="article-main">
       <header class="article-header">
-        <h1>{{ page.title }}</h1>
+        <h1>{{ page.title | escape }}</h1>
 
         {% if page.authors and page.authors.size > 0 %}
           <div class="article-author-block">
             <h2>Autores</h2>
-            <p class="article-authors-inline">{{ page.authors | join: ", " }}</p>
+            <p class="article-authors-inline">{{ page.authors | join: ", " | escape }}</p>
             {% if page.affiliations and page.affiliations.size > 0 %}
-              <p class="article-affiliations">{{ page.affiliations | join: " · " }}</p>
+              <p class="article-affiliations">{{ page.affiliations | join: " · " | escape }}</p>
             {% endif %}
           </div>
         {% elsif page.affiliations and page.affiliations.size > 0 %}
-          <p class="article-affiliations">{{ page.affiliations | join: " · " }}</p>
+          <p class="article-affiliations">{{ page.affiliations | join: " · " | escape }}</p>
         {% endif %}
 
-        {% if page.doi and page.doi != "" %}
-          <p class="article-doi"><strong>DOI:</strong> <a href="https://doi.org/{{ page.doi | escape }}">https://doi.org/{{ page.doi | escape }}</a></p>
+        {% if clean_doi != "" %}
+          <p class="article-doi"><strong>DOI:</strong> <a href="https://doi.org/{{ clean_doi | escape }}">https://doi.org/{{ clean_doi | escape }}</a></p>
         {% endif %}
 
         {% if page.keywords and page.keywords.size > 0 %}
@@ -41,7 +42,7 @@ layout: default
             <span class="keywords-label">Palavras-chave:</span>
             <ul class="keyword-list" aria-label="Palavras-chave">
               {% for kw in page.keywords %}
-                <li>{{ kw }}</li>
+                <li>{{ kw | escape }}</li>
               {% endfor %}
             </ul>
           </div>
@@ -57,7 +58,7 @@ layout: default
       {% if page.abstract and page.abstract != "" %}
         <section class="article-abstract-section" aria-labelledby="article-abstract-title">
           <h2 id="article-abstract-title">Resumo</h2>
-          <p>{{ page.abstract }}</p>
+          <p>{{ page.abstract | escape }}</p>
         </section>
       {% endif %}
 
@@ -81,7 +82,7 @@ layout: default
       {% assign show_article_meta = false %}
       {% if edition or page.edition_year or page.published or page.section %}
         {% assign show_article_meta = true %}
-      {% elsif page.doi and page.doi != "" %}
+      {% elsif clean_doi != "" %}
         {% assign show_article_meta = true %}
       {% endif %}
       {% if show_article_meta %}
@@ -108,14 +109,14 @@ layout: default
           {% if page.section and page.section != "" %}
             <div>
               <dt>Seção</dt>
-              <dd>{{ page.section }}</dd>
+              <dd>{{ page.section | escape }}</dd>
             </div>
           {% endif %}
 
-          {% if page.doi and page.doi != "" %}
+          {% if clean_doi != "" %}
             <div>
               <dt>DOI</dt>
-              <dd><a href="https://doi.org/{{ page.doi | escape }}">{{ page.doi | escape }}</a></dd>
+              <dd><a href="https://doi.org/{{ clean_doi | escape }}">{{ clean_doi | escape }}</a></dd>
             </div>
           {% endif %}
         </dl>
@@ -124,9 +125,9 @@ layout: default
       <section class="article-citation">
         <h2>Como citar</h2>
         {% if page.citation and page.citation != "" %}
-          <p id="citation-text">{{ page.citation }}</p>
+          <p id="citation-text">{{ page.citation | escape }}</p>
         {% else %}
-          <p id="citation-text">{% if page.authors and page.authors.size > 0 %}{{ page.authors | join: "; " }}. {% endif %}{{ page.title }}. {{ site.title }}{% if page.edition_year %}, {{ page.edition_year }}{% endif %}. Disponível em: {{ page.url | absolute_url }}.</p>
+          <p id="citation-text">{% if page.authors and page.authors.size > 0 %}{{ page.authors | join: "; " | escape }}. {% endif %}{{ page.title | escape }}. {{ site.title | escape }}{% if page.edition_year %}, {{ page.edition_year }}{% endif %}. Disponível em: {{ page.url | absolute_url }}.</p>
         {% endif %}
         <button type="button" class="button button-secondary button-copy" data-copy-citation>Copiar referência</button>
         <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>

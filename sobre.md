@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: default
 title: Sobre o anuário
 description: Conheça o escopo e a periodicidade do Anuário de Pesquisas Ambientais da Etec de Caraguatatuba.
 permalink: /sobre/

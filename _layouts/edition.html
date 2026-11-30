@@ -6,9 +6,9 @@ layout: default
 <section class="page-header">
   <div class="page-header-inner">
     <a class="back-link" href="{{ '/edicoes/' | relative_url }}">Todas as edições</a>
-    <h1>{{ page.title }}</h1>
+    <h1>{{ page.title | escape }}</h1>
     {% if page.description or page.theme %}
-      <p class="page-intro">{{ page.description | default: page.theme }}</p>
+      <p class="page-intro">{{ page.description | default: page.theme | escape }}</p>
     {% endif %}
     <p class="page-count">{{ edition_articles.size }} artigo{% unless edition_articles.size == 1 %}s{% endunless %} nesta edição</p>
   </div>
@@ -25,18 +25,18 @@ layout: default
         <article class="article-row">
           <span class="article-order" aria-hidden="true">{% if article.order %}{{ article.order | prepend: "0" | slice: -2, 2 }}{% else %}{{ forloop.index | prepend: "0" | slice: -2, 2 }}{% endif %}</span>
           <div class="article-row-body">
-            <h3><a href="{{ article.url | relative_url }}">{{ article.title }}</a></h3>
+            <h3><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h3>
             {% if article.authors and article.authors.size > 0 %}
-              <p class="article-authors">{{ article.authors | join: ", " }}</p>
+              <p class="article-authors">{{ article.authors | join: ", " | escape }}</p>
             {% endif %}
             {% if article.abstract and article.abstract != "" %}
-              <p class="article-excerpt">{{ article.abstract | truncatewords: 38 }}</p>
+              <p class="article-excerpt">{{ article.abstract | truncatewords: 38 | escape }}</p>
             {% endif %}
             <div class="article-row-footer">
               {% if article.keywords and article.keywords.size > 0 %}
                 <ul class="keyword-list" aria-label="Palavras-chave">
                   {% for kw in article.keywords limit: 4 %}
-                    <li>{{ kw }}</li>
+                    <li>{{ kw | escape }}</li>
                   {% endfor %}
                 </ul>
               {% endif %}

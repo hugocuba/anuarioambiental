@@ -31,3 +31,8 @@ exclude:
   - README.md
   - vendor
   - assets/brand/GUIA-MARCA.md
+  - assets/brand/caec-symbol-app-icon.svg
+  - assets/brand/caec-symbol-black.svg
+  - assets/brand/caec-symbol-favicon.svg
+  - assets/brand/caec-symbol-small.svg
+  - assets/brand/caec-symbol-square.svg

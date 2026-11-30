@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: default
 title: Edições
 description: Consulte as edições anuais publicadas no Anuário de Pesquisas Ambientais da Etec de Caraguatatuba.
 permalink: /edicoes/
@@ -23,10 +23,10 @@ permalink: /edicoes/
             <span class="folio-thumb-year">{{ edition.year }}</span>
           </a>
           <div class="edition-entry-body">
-            <h2><a href="{{ edition.url | relative_url }}">{{ edition.title }}</a></h2>
+            <h2><a href="{{ edition.url | relative_url }}">{{ edition.title | escape }}</a></h2>
             <p class="edition-meta-line">{{ edition_articles.size }} artigo{% unless edition_articles.size == 1 %}s{% endunless %}</p>
             {% if edition.description or edition.theme %}
-              <p class="edition-description">{{ edition.description | default: edition.theme }}</p>
+              <p class="edition-description">{{ edition.description | default: edition.theme | escape }}</p>
             {% endif %}
             <a class="button button-secondary button-sm article-read-cta edition-open-cta" href="{{ edition.url | relative_url }}">
               <span>Abrir edição</span>

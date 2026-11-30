@@ -54,7 +54,7 @@ references:
   - >-
     ROLA, Monick Alves da Cruz. Avaliação da biodegradabilidade de polímeros comerciais pelo método de ambiente marinho simulado. 2016. Dissertação (Mestrado em Química) – Universidade do Estado do Rio de Janeiro, Rio de Janeiro, 2016. Disponível em: https://www.bdtd.uerj.br:8443/handle/1/26027. Acesso em: 27 set. 2026.
   - >-
-    ROSSI, Adriana Vitorino; TERCI, Daniela B. Lopes; TERRA, Juliana; PINHEIRO, Tânia Ap. L. Separando e identificando alguns plásticos. Campinas: Grupo de Pesquisas em Química Analítica e Educação, Instituto de Química, Universidade Estadual de Campinas, 2005. Disponível em: https://gpquae.iqm.unicamp.br/expplasticos.pdf. Acesso em: set out. 2026.
+    ROSSI, Adriana Vitorino; TERCI, Daniela B. Lopes; TERRA, Juliana; PINHEIRO, Tânia Ap. L. Separando e identificando alguns plásticos. Campinas: Grupo de Pesquisas em Química Analítica e Educação, Instituto de Química, Universidade Estadual de Campinas, 2005. Disponível em: https://gpquae.iqm.unicamp.br/expplasticos.pdf. Acesso em: out. 2026.
   - >-
     SOUZA, Edson. Quais são os impactos do plástico no meio ambiente? Cestos de Lixo e Lixeiras, 4 jul. 2024. Disponível em: https://cestosdelixoelixeiras.com.br/blog-lixeiras/quais-sao-os-impactos-do-plastico-no-meio-ambiente. Acesso em: 27 set. 2026.
   - >-
