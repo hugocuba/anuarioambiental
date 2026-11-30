@@ -471,12 +471,12 @@ button:focus-visible {
 }
 
 .folio-count {
-  color: rgb(255 255 255 / 80%);
-  font-size: 0.875rem;
+  color: rgb(255 255 255 / 88%);
+  font-size: 0.9375rem;
 }
 
 .folio-cta {
-  margin-top: 0.65rem;
+  margin-top: 0.35rem;
   color: #FFFFFF;
   font-size: 0.875rem;
   font-weight: 600;
